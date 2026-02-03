@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serdar Keskin - Kişisel Web Sayfası</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1 contenteditable="true" data-editable="true">Serdar Keskin</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#anasayfa" class="active">Ana Sayfa</a></li>
+                <li><a href="#biyografi">Biyografi</a></li>
+                <li><a href="#projeler">Projeler</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+            <button id="editModeBtn" class="edit-mode-btn">✏️ Düzenle</button>
+        </div>
+    </nav>
+
+    <!-- Gelişmiş Düzenleme Paneli -->
+    <div id="advancedEditPanel" class="advanced-edit-panel">
+        <div class="edit-panel-header">
+            <h3>⚙️ Gelişmiş Düzenleme</h3>
+            <button id="closeEditPanel" class="close-panel-btn">✕</button>
+        </div>
+        
+        <div class="edit-panel-content">
+            <!-- Tab Navigation -->
+            <div class="edit-tabs">
+                <button class="tab-btn active" data-tab="content">📝 İçerik</button>
+                <button class="tab-btn" data-tab="design">🎨 Tasarım</button>
+                <button class="tab-btn" data-tab="sections">📑 Bölümler</button>
+                <button class="tab-btn" data-tab="effects">✨ Efektler</button>
+            </div>
+
+            <!-- Content Tab -->
+            <div class="tab-content active" id="contentTab">
+                <!-- Fotoğraf Yönetimi -->
+                <div class="edit-section">
+                    <h4>📷 Fotoğraf Yönetimi</h4>
+                    <div class="photo-controls">
+                        <label for="photoUpload" class="upload-btn">
+                            📤 Fotoğraf Yükle
+                            <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                        </label>
+                        <button id="removePhoto" class="remove-btn">🗑️ Fotoğrafı Kaldır</button>
+                        <div class="photo-preview" id="photoPreview"></div>
+                    </div>
+                </div>
+
+                <!-- Sosyal Medya Linkleri -->
+                <div class="edit-section">
+                    <h4>🔗 Sosyal Medya</h4>
+                    <div class="social-controls">
+                        <div class="input-group">
+                            <label>LinkedIn URL:</label>
+                            <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/...">
+                        </div>
+                        <div class="input-group">
+                            <label>GitHub URL:</label>
+                            <input type="url" id="githubUrl" placeholder="https://github.com/...">
+                        </div>
+                        <div class="input-group">
+                            <label>Twitter URL:</label>
+                            <input type="url" id="twitterUrl" placeholder="https://twitter.com/...">
+                        </div>
+                        <div class="input-group">
+                            <label>Instagram URL:</label>
+                            <input type="url" id="instagramUrl" placeholder="https://instagram.com/...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sürükle-Bırak Bilgisi -->
+                <div class="edit-section">
+                    <h4>🔄 Kutucukları Taşı</h4>
+                    <p class="info-text">Düzenleme modunda kutucukları sürükleyip bırakarak yerlerini değiştirebilirsiniz.</p>
+                </div>
+            </div>
+
+            <!-- Design Tab -->
+            <div class="tab-content" id="designTab">
+                <!-- Renk Ayarları -->
+                <div class="edit-section">
+                    <h4>🎨 Renk Ayarları</h4>
+                    <div class="color-controls">
+                        <div class="color-item">
+                            <label>Ana Renk:</label>
+                            <input type="color" id="primaryColor" value="#2563eb">
+                        </div>
+                        <div class="color-item">
+                            <label>Arka Plan Rengi:</label>
+                            <input type="color" id="bgColor" value="#ffffff">
+                        </div>
+                        <div class="color-item">
+                            <label>Metin Rengi:</label>
+                            <input type="color" id="textColor" value="#1e293b">
+                        </div>
+                        <div class="color-item">
+                            <label>İkincil Renk:</label>
+                            <input type="color" id="secondaryColor" value="#64748b">
+                        </div>
+                        <div class="color-item">
+                            <label>Hero Arka Plan Opaklığı:</label>
+                            <input type="range" id="heroOpacity" min="0" max="100" value="80">
+                            <span id="heroOpacityValue">80%</span>
+                        </div>
+                        <button id="resetColors" class="reset-btn">🔄 Renkleri Sıfırla</button>
+                    </div>
+                </div>
+
+                <!-- Tipografi -->
+                <div class="edit-section">
+                    <h4>✍️ Tipografi</h4>
+                    <div class="typography-controls">
+                        <div class="input-group">
+                            <label>Font Ailesi:</label>
+                            <select id="fontFamily">
+                                <option value="Inter, sans-serif">Inter (Varsayılan)</option>
+                                <option value="'Roboto', sans-serif">Roboto</option>
+                                <option value="'Open Sans', sans-serif">Open Sans</option>
+                                <option value="'Lato', sans-serif">Lato</option>
+                                <option value="'Montserrat', sans-serif">Montserrat</option>
+                                <option value="'Poppins', sans-serif">Poppins</option>
+                                <option value="'Playfair Display', serif">Playfair Display</option>
+                                <option value="'Merriweather', serif">Merriweather</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Başlık Font Boyutu:</label>
+                            <input type="range" id="headingSize" min="1.5" max="4" step="0.1" value="2.5">
+                            <span id="headingSizeValue">2.5rem</span>
+                        </div>
+                        <div class="input-group">
+                            <label>Paragraf Font Boyutu:</label>
+                            <input type="range" id="paragraphSize" min="0.9" max="1.5" step="0.05" value="1.1">
+                            <span id="paragraphSizeValue">1.1rem</span>
+                        </div>
+                        <div class="input-group">
+                            <label>Font Ağırlığı:</label>
+                            <select id="fontWeight">
+                                <option value="300">İnce (300)</option>
+                                <option value="400" selected>Normal (400)</option>
+                                <option value="500">Orta (500)</option>
+                                <option value="600">Yarı Kalın (600)</option>
+                                <option value="700">Kalın (700)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Satır Aralığı:</label>
+                            <input type="range" id="lineHeight" min="1.4" max="2.2" step="0.1" value="1.6">
+                            <span id="lineHeightValue">1.6</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spacing -->
+                <div class="edit-section">
+                    <h4>📏 Boşluklar</h4>
+                    <div class="spacing-controls">
+                        <div class="input-group">
+                            <label>Bölüm Padding:</label>
+                            <input type="range" id="sectionPadding" min="2" max="8" step="0.5" value="5">
+                            <span id="sectionPaddingValue">5rem</span>
+                        </div>
+                        <div class="input-group">
+                            <label>Kutucuk Arası Boşluk:</label>
+                            <input type="range" id="cardGap" min="0.5" max="3" step="0.25" value="1.5">
+                            <span id="cardGapValue">1.5rem</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Border & Shadow -->
+                <div class="edit-section">
+                    <h4>🖼️ Kenarlık & Gölge</h4>
+                    <div class="border-controls">
+                        <div class="input-group">
+                            <label>Kutucuk Border Radius:</label>
+                            <input type="range" id="borderRadius" min="0" max="20" step="1" value="12">
+                            <span id="borderRadiusValue">12px</span>
+                        </div>
+                        <div class="input-group">
+                            <label>Gölge Yoğunluğu:</label>
+                            <select id="shadowIntensity">
+                                <option value="none">Yok</option>
+                                <option value="light" selected>Hafif</option>
+                                <option value="medium">Orta</option>
+                                <option value="heavy">Yoğun</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sections Tab -->
+            <div class="tab-content" id="sectionsTab">
+                <div class="edit-section">
+                    <h4>📑 Bölüm Yönetimi</h4>
+                    <div class="section-controls">
+                        <div class="section-toggle">
+                            <label>
+                                <input type="checkbox" id="showHero" checked>
+                                <span>Hero Bölümü</span>
+                            </label>
+                        </div>
+                        <div class="section-toggle">
+                            <label>
+                                <input type="checkbox" id="showBiography" checked>
+                                <span>Biyografi Bölümü</span>
+                            </label>
+                        </div>
+                        <div class="section-toggle">
+                            <label>
+                                <input type="checkbox" id="showContact" checked>
+                                <span>İletişim Bölümü</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="edit-section">
+                    <h4>🎯 Bölüm Arka Planları</h4>
+                    <div class="bg-controls">
+                        <div class="input-group">
+                            <label>Biyografi Arka Plan:</label>
+                            <input type="color" id="biographyBg" value="#f8fafc">
+                        </div>
+                        <div class="input-group">
+                            <label>İletişim Arka Plan:</label>
+                            <input type="color" id="contactBg" value="#ffffff">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Effects Tab -->
+            <div class="tab-content" id="effectsTab">
+                <div class="edit-section">
+                    <h4>✨ Animasyonlar</h4>
+                    <div class="animation-controls">
+                        <div class="input-group">
+                            <label>Scroll Animasyonu:</label>
+                            <select id="scrollAnimation">
+                                <option value="fade">Fade (Soluklaşma)</option>
+                                <option value="slide">Slide (Kaydırma)</option>
+                                <option value="zoom">Zoom (Yakınlaştırma)</option>
+                                <option value="none" selected>Yok</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Hover Efektleri:</label>
+                            <select id="hoverEffect">
+                                <option value="lift" selected>Kaldırma</option>
+                                <option value="scale">Büyütme</option>
+                                <option value="glow">Parlama</option>
+                                <option value="none">Yok</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Animasyon Hızı:</label>
+                            <select id="animationSpeed">
+                                <option value="slow">Yavaş</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="fast">Hızlı</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="edit-section">
+                    <h4>🌟 Özel Efektler</h4>
+                    <div class="effect-controls">
+                        <div class="input-group">
+                            <label>
+                                <input type="checkbox" id="enableGradient">
+                                <span>Gradient Arka Plan</span>
+                            </label>
+                        </div>
+                        <div class="input-group">
+                            <label>
+                                <input type="checkbox" id="enableGlassmorphism">
+                                <span>Glassmorphism Efekti</span>
+                            </label>
+                        </div>
+                        <div class="input-group">
+                            <label>
+                                <input type="checkbox" id="enableParallax">
+                                <span>Parallax Scroll</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="anasayfa" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-image" data-draggable="false">
+                        <div id="heroBackgroundImage" class="hero-bg-image-container"></div>
+                        <img src="images/profil-foto.jpg" alt="Serdar Keskin" class="profile-image" id="profileImage" style="display: none;">
+                    </div>
+                    <div class="hero-text">
+                        <h2 contenteditable="true" data-editable="true">Merhaba, Ben Serdar Keskin</h2>
+                        <p class="hero-subtitle" contenteditable="true" data-editable="true">Yazılım Geliştirici & Teknoloji Tutkunu</p>
+                        <p class="hero-description" contenteditable="true" data-editable="true">
+                            Teknoloji dünyasında sürekli öğrenen, yeni projeler üreten ve 
+                            problem çözmeyi seven bir geliştiriciyim.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biyografi Section -->
+        <section id="biyografi" class="biography">
+            <div class="container">
+                <h2 class="section-title" contenteditable="true" data-editable="true">Biyografi</h2>
+                
+                <div class="biography-content">
+                    <div class="bio-section">
+                        <h3 contenteditable="true" data-editable="true">Ben Kimim?</h3>
+                        <p contenteditable="true" data-editable="true">
+                            Merhaba! Ben Serdar Keskin. Teknoloji ve yazılım geliştirme alanında 
+                            kendimi sürekli geliştiren, yeni teknolojilere meraklı bir yazılım 
+                            geliştiricisiyim. Kod yazmayı, problem çözmeyi ve yeni projeler 
+                            üretmeyi seviyorum.
+                        </p>
+                        <p contenteditable="true" data-editable="true">
+                            Kariyerime başladığımdan beri, modern web teknolojileri, mobil 
+                            uygulama geliştirme ve yazılım mimarisi konularında deneyim 
+                            kazandım. Her projede kullanıcı deneyimini ön planda tutarak, 
+                            temiz ve sürdürülebilir kod yazmaya özen gösteriyorum.
+                        </p>
+                    </div>
+
+                    <div class="bio-section">
+                        <h3 contenteditable="true" data-editable="true">Açıklamalar</h3>
+                        <div class="info-grid" id="infoGrid">
+                            <div class="info-card" draggable="true" data-card-id="1">
+                                <div class="drag-handle">☰</div>
+                                <h4 contenteditable="true" data-editable="true">Eğitim</h4>
+                                <p contenteditable="true" data-editable="true">
+                                    Üniversite eğitimimi bilgisayar mühendisliği alanında tamamladım. 
+                                    Eğitim hayatım boyunca yazılım geliştirme, veri yapıları, algoritmalar 
+                                    ve yazılım mühendisliği prensipleri üzerine odaklandım.
+                                </p>
+                            </div>
+                            <div class="info-card" draggable="true" data-card-id="2">
+                                <div class="drag-handle">☰</div>
+                                <h4 contenteditable="true" data-editable="true">Deneyim</h4>
+                                <p contenteditable="true" data-editable="true">
+                                    Çeşitli projelerde yer alarak, frontend ve backend geliştirme 
+                                    konularında deneyim kazandım. Modern framework'ler ve kütüphaneler 
+                                    kullanarak, kullanıcı dostu ve performanslı uygulamalar geliştirdim.
+                                </p>
+                            </div>
+                            <div class="info-card" draggable="true" data-card-id="3">
+                                <div class="drag-handle">☰</div>
+                                <h4 contenteditable="true" data-editable="true">Yetenekler</h4>
+                                <p contenteditable="true" data-editable="true">
+                                    Web geliştirme, mobil uygulama geliştirme, veritabanı yönetimi 
+                                    ve API tasarımı konularında yetkinim. Sürekli öğrenmeye açık bir 
+                                    yaklaşımla, yeni teknolojileri takip ediyor ve projelerime entegre 
+                                    ediyorum.
+                                </p>
+                            </div>
+                            <div class="info-card" draggable="true" data-card-id="4">
+                                <div class="drag-handle">☰</div>
+                                <h4 contenteditable="true" data-editable="true">Hedefler</h4>
+                                <p contenteditable="true" data-editable="true">
+                                    Gelecekte daha büyük ölçekli projelerde yer almak, açık kaynak 
+                                    projelere katkıda bulunmak ve teknoloji topluluğuna değer katmak 
+                                    istiyorum. Aynı zamanda mentorluk yaparak, yeni başlayanlara 
+                                    yardımcı olmayı hedefliyorum.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bio-section">
+                        <h3 contenteditable="true" data-editable="true">İlgi Alanlarım</h3>
+                        <ul class="interests-list">
+                            <li contenteditable="true" data-editable="true">Web Geliştirme</li>
+                            <li contenteditable="true" data-editable="true">Mobil Uygulama Geliştirme</li>
+                            <li contenteditable="true" data-editable="true">Yapay Zeka ve Makine Öğrenmesi</li>
+                            <li contenteditable="true" data-editable="true">Yazılım Mimarisi</li>
+                            <li contenteditable="true" data-editable="true">Açık Kaynak Projeler</li>
+                            <li contenteditable="true" data-editable="true">Teknoloji Blog Yazarlığı</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim Section -->
+        <section id="iletisim" class="contact">
+            <div class="container">
+                <h2 class="section-title" contenteditable="true" data-editable="true">İletişim</h2>
+                <div class="contact-content">
+                    <p contenteditable="true" data-editable="true">Benimle iletişime geçmek için aşağıdaki bilgileri kullanabilirsiniz.</p>
+                    <div class="contact-info">
+                        <div class="contact-item" contenteditable="true" data-editable="true">
+                            <strong>Email:</strong> serdar.keskin@example.com
+                        </div>
+                    </div>
+                    <div class="social-links" id="socialLinks">
+                        <!-- Sosyal medya linkleri buraya dinamik olarak eklenecek -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Serdar Keskin. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
